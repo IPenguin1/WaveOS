@@ -26,6 +26,7 @@ public class MainActivity extends WaveActivity {
         view = new Home(this);
         setContentView(view);
         Player.load(this); // start finding songs now so Music opens ready
+        LockActivity.watchScreen(this);
     }
 
     @Override

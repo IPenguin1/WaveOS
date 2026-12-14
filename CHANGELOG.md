@@ -4,6 +4,8 @@ Work from before the project was put in git is written up here from memory, sinc
 
 ## 2026-12-14
 
+- Lock screen with Modular, Analog and Numerals faces, plus faces anyone can add as files in `WaveOS/faces/`. Shows when the player starts and every time the screen wakes.
+- Project put on GitHub.
 - WaveOS opens by itself when the player starts.
 - Middle button: taps and holds told apart by the Y1's key repeats. Earlier attempts using a timer, the cancelled flag, or press length were each wrong on the real device.
 - Music: every song A to Z, read from file tags. Song screen with cover art, time bar, and volume on the wheel. Previous, next and play/pause on the side buttons.

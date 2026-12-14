@@ -18,6 +18,8 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+        <activity android:name=".LockActivity" android:screenOrientation="landscape"
+            android:launchMode="singleTop" />
         <activity android:name=".SongsActivity" android:screenOrientation="landscape" />
         <activity android:name=".NowPlayingActivity" android:screenOrientation="landscape" />
     </application>

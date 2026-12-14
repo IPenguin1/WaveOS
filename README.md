@@ -9,9 +9,11 @@ An Apple Watch-style home screen for the **Innioasis Y1** music player, made to 
 - Round-icon home screen; the wheel moves between apps like a Digital Crown
 - **Music**: every song on the player, A to Z, with cover art, time bar and volume
 - **Favorites**: hold the middle button on any song to heart it
-- Opens by itself when the player starts (the Y1's own launcher stays underneath as a fallback)
+- **Lock screen** with watch faces: Modular, Analog and Numerals. Turn the wheel to change face, press middle to unlock, hold middle to change the face's color.
+- **Make your own face** with a small settings file and an optional picture, no coding needed: see [FACES.md](FACES.md)
+- Opens by itself, locked, when the player starts (the Y1's own launcher stays underneath as a fallback)
 
-Coming next: a lock screen with watch faces that anyone can make and share. Photos, Snake, Clock and Wi-Fi Sync after that.
+Coming next: Photos, Snake and Wi-Fi Sync.
 
 ## Controls
 
