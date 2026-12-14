@@ -23,14 +23,29 @@ Coming next: Photos, and Clock (stopwatch and timer).
 
 ## Controls
 
+These work on every screen:
+
 | Button | Does |
 |---|---|
-| Wheel | Move; volume on the song screen |
-| Middle tap | Open / play |
-| Middle hold | Add or remove a favorite |
 | Top | Back |
 | Left / Right | Previous / next song |
-| Bottom | Play / pause |
+| Bottom | Play / pause music |
+
+What the wheel and middle button do depends on the screen:
+
+| Screen | Wheel | Middle tap | Middle hold |
+|---|---|---|---|
+| Home | Move between apps | Open the app | |
+| Lock screen | Change watch face | Unlock | Change the face's color |
+| Music / Favorites list | Move through songs | Play the song | Add or remove a favorite |
+| Song screen | Volume | | Add or remove a favorite |
+| Sync | | | |
+| Chess: picking a bot or color | Move through choices | Choose | |
+| Chess: your move | Pick a piece, then pick a square | Choose the piece, then make the move | Menu (keep playing / resign) |
+| Chess: game over | Game review / New game | Choose | |
+| Chess: game review | Step through the moves | Show the better move (on weaker moves) | |
+
+In chess, the top button cancels a picked piece. On the lock screen it does nothing: the middle button unlocks.
 
 ## Requirements
 
