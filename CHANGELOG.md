@@ -4,6 +4,7 @@ Work from before the project was put in git is written up here from memory, sinc
 
 ## 2026-12-14
 
+- Photos: memories by month, folder albums, Favorites, a 5-across grid, zoom, slideshow with music, and set a photo as the lock screen. Built from docs/PHOTOS-SPEC.md. Not yet tested on the player.
 - Security: Sync only accepts uploads from its own page, so other websites open on the computer can't send files to the player.
 - Chess: 8 bots using the CuckooChess engine, sliding pieces, saved games, and a game review that rates every move. WaveOS is now GPL v3.
 - Middle button: fixed slow taps being lost. Solar turns presses over 280 ms into a MENU key and eats the release.

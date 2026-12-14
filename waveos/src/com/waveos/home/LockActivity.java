@@ -31,6 +31,7 @@ public class LockActivity extends WaveActivity {
     private SharedPreferences prefs;
     private Bitmap image;
     private File imageFile;
+    private long imageTime;
 
     /** Show the lock screen whenever the screen goes off, so it's there when it wakes. */
     // shortcut: the listener lives only as long as the WaveOS process; if Android kills it, no lock until WaveOS is opened again. Move into a Service if that happens.
@@ -100,8 +101,10 @@ public class LockActivity extends WaveActivity {
 
     private Bitmap image(Face f) {
         if (f.image == null) return null;
-        if (!f.image.equals(imageFile)) {
+        // Photos replaces "My photo"'s picture in place, so a new date means a new picture.
+        if (!f.image.equals(imageFile) || f.image.lastModified() != imageTime) {
             imageFile = f.image;
+            imageTime = f.image.lastModified();
             BitmapFactory.Options o = new BitmapFactory.Options();
             o.inJustDecodeBounds = true;
             BitmapFactory.decodeFile(f.image.getPath(), o);

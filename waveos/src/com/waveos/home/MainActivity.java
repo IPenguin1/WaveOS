@@ -39,12 +39,14 @@ public class MainActivity extends WaveActivity {
     void onSelect() {
         if (selected <= 1) {
             startActivity(new Intent(this, SongsActivity.class).putExtra(SongsActivity.FAVORITES, selected == 1));
+        } else if (selected == 2) {
+            startActivity(new Intent(this, PhotosActivity.class));
         } else if (selected == 3) {
             startActivity(new Intent(this, ChessActivity.class));
         } else if (selected == 5) {
             startActivity(new Intent(this, SyncActivity.class));
         } else {
-            say(NAMES[selected] + " is coming soon"); // shortcut: Photos, Clock not built yet
+            say(NAMES[selected] + " is coming soon"); // shortcut: Clock not built yet
         }
     }
 

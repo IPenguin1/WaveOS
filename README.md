@@ -13,6 +13,7 @@ An Apple Watch-style home screen for the **Innioasis Y1** music player, made to 
 - **Make your own face** with a small settings file and an optional picture, no coding needed: see [FACES.md](FACES.md)
 - Opens by itself, locked, when the player starts (the Y1's own launcher stays underneath as a fallback)
 
+- **Photos**: every picture on the player. Memories group them by month and play as a slideshow while your music keeps going. Albums come from folders, plus Favorites. Open a photo, then press middle for Zoom, Slideshow, or Set as lock screen. Hold middle to heart a photo.
 - **Sync**: open it on the player, then open the address it shows in a browser on any computer on the same Wi-Fi and drop songs in. They're saved to the Music folder. It only accepts songs, and only while the Sync screen is open. Other websites open on your computer can't send to it.
 
 - **Chess** against 8 bots, from "Just learning" to full strength. Turn the wheel to pick a piece, press middle, turn to pick a square, press middle. Pieces slide into place. Hold middle to resign. After the game, **Game review** rates every move from Brilliant to Blunder, shows your accuracy, and draws the better move on the board. Unfinished games are saved.
@@ -39,6 +40,11 @@ What the wheel and middle button do depends on the screen:
 | Lock screen | Change watch face | Unlock | Change the face's color |
 | Music / Favorites list | Move through songs | Play the song | Add or remove a favorite |
 | Song screen | Volume | | Add or remove a favorite |
+| Photos home | Move through memories and albums | Play a memory, or open an album | |
+| Photos: album grid | Move through photos | Open the photo | Heart the photo |
+| Photos: one photo | Next / previous photo | Menu: Zoom, Slideshow, Lock screen | Heart the photo |
+| Photos: zoom | Zoom in / out (1x, 2x, 3x) | Jump to the next part of the photo | Heart the photo |
+| Photos: slideshow | Skip forward / back | | Heart the photo |
 | Sync | | | |
 | Chess: picking a bot or color | Move through choices | Choose | |
 | Chess: your move | Pick a piece, then pick a square | Choose the piece, then make the move | Menu (keep playing / resign) |

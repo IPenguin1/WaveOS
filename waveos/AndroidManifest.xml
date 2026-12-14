@@ -26,6 +26,7 @@
             android:launchMode="singleTop" />
         <activity android:name=".SyncActivity" android:screenOrientation="landscape" />
         <activity android:name=".ChessActivity" android:screenOrientation="landscape" />
+        <activity android:name=".PhotosActivity" android:screenOrientation="landscape" />
         <activity android:name=".SongsActivity" android:screenOrientation="landscape" />
         <activity android:name=".NowPlayingActivity" android:screenOrientation="landscape" />
     </application>
