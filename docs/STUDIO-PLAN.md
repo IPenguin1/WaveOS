@@ -61,3 +61,4 @@ Home screen themes, full KWGT-style formulas, publishing faces from the app, ani
 
 - `adb shell` can't write to `/sdcard` on the Y1. Faces must go through WaveOS: push to `/data/local/tmp`, then tell WaveOS to import them.
 - Solar's Xposed bridge turns middle presses over 280 ms into MENU. WaveActivity already handles this.
+- Security: the Studio's local server must listen on localhost only and check the Origin/Host headers (the same lesson as the Sync fix). Otherwise other websites, or other devices on the Wi-Fi, could run adb or builds through it.
