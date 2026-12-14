@@ -4,6 +4,7 @@ Work from before the project was put in git is written up here from memory, sinc
 
 ## 2026-12-14
 
+- Sync: send songs from a computer's browser over home Wi-Fi. Only songs are accepted, only while the screen is open, and a send that stops partway leaves nothing behind.
 - Lock screen with Modular, Analog and Numerals faces, plus faces anyone can add as files in `WaveOS/faces/`. Shows when the player starts and every time the screen wakes.
 - Project put on GitHub.
 - WaveOS opens by itself when the player starts.

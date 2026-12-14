@@ -49,7 +49,13 @@ final class Player {
             prefs = c.getApplicationContext().getSharedPreferences("waveos", Context.MODE_PRIVATE);
             favs = new HashSet<String>(prefs.getStringSet("favorites", new HashSet<String>()));
         }
-        if (all != null || loading) return;
+        if (all != null) return;
+        rescan();
+    }
+
+    /** Look for songs again, keeping the old list on screen until the new one is ready. */
+    static void rescan() {
+        if (loading) return;
         loading = true;
         new Thread(new Runnable() {
             public void run() {
@@ -105,8 +111,7 @@ final class Player {
             if (f.isDirectory()) {
                 if (depth == 0 && (n.equals("Android") || n.equals("LOST.DIR"))) continue;
                 scan(f, out, depth + 1);
-            } else if (lower.endsWith(".mp3") || lower.endsWith(".m4a") || lower.endsWith(".aac")
-                    || lower.endsWith(".ogg") || lower.endsWith(".flac") || lower.endsWith(".wav")) {
+            } else if (isSong(lower)) {
                 out.add(f);
             }
         }
@@ -220,6 +225,11 @@ final class Player {
         } else {
             start(index - 1);
         }
+    }
+
+    static boolean isSong(String lowerName) {
+        return lowerName.endsWith(".mp3") || lowerName.endsWith(".m4a") || lowerName.endsWith(".aac")
+                || lowerName.endsWith(".ogg") || lowerName.endsWith(".flac") || lowerName.endsWith(".wav");
     }
 
     private static void changed() {

@@ -13,7 +13,9 @@ An Apple Watch-style home screen for the **Innioasis Y1** music player, made to 
 - **Make your own face** with a small settings file and an optional picture, no coding needed: see [FACES.md](FACES.md)
 - Opens by itself, locked, when the player starts (the Y1's own launcher stays underneath as a fallback)
 
-Coming next: Photos, Snake and Wi-Fi Sync.
+- **Sync**: open it on the player, then open the address it shows in a browser on any computer on the same Wi-Fi and drop songs in. They're saved to the Music folder. It only accepts songs, and only while the Sync screen is open.
+
+Coming next: Photos, Chess, and Clock (stopwatch and timer).
 
 ## Controls
 

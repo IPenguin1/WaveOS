@@ -39,8 +39,10 @@ public class MainActivity extends WaveActivity {
     void onSelect() {
         if (selected <= 1) {
             startActivity(new Intent(this, SongsActivity.class).putExtra(SongsActivity.FAVORITES, selected == 1));
+        } else if (selected == 5) {
+            startActivity(new Intent(this, SyncActivity.class));
         } else {
-            say(NAMES[selected] + " is coming soon"); // shortcut: Photos, Snake, Clock, Sync not built yet
+            say(NAMES[selected] + " is coming soon"); // shortcut: Photos, Snake, Clock not built yet
         }
     }
 

@@ -5,6 +5,10 @@
     <!-- On the Y1 this is what grants the media_rw group that can read /storage/sdcard0. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <application android:label="WaveOS"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
         <activity android:name=".MainActivity" android:screenOrientation="landscape">
@@ -20,6 +24,7 @@
         </receiver>
         <activity android:name=".LockActivity" android:screenOrientation="landscape"
             android:launchMode="singleTop" />
+        <activity android:name=".SyncActivity" android:screenOrientation="landscape" />
         <activity android:name=".SongsActivity" android:screenOrientation="landscape" />
         <activity android:name=".NowPlayingActivity" android:screenOrientation="landscape" />
     </application>
