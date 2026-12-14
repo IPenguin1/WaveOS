@@ -4,6 +4,7 @@ Work from before the project was put in git is written up here from memory, sinc
 
 ## 2026-12-14
 
+- Security: Sync only accepts uploads from its own page, so other websites open on the computer can't send files to the player.
 - Chess: 8 bots using the CuckooChess engine, sliding pieces, saved games, and a game review that rates every move. WaveOS is now GPL v3.
 - Middle button: fixed slow taps being lost. Solar turns presses over 280 ms into a MENU key and eats the release.
 - Fixed "…" showing as garbled letters (the build now reads source as UTF-8).

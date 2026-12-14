@@ -121,18 +121,29 @@ public class SyncActivity extends WaveActivity {
     private void handle(InputStream in, OutputStream out) throws IOException {
         String[] request = readLine(in).split(" ");
         long length = -1;
+        String host = null, origin = null;
+        int headers = 0;
         for (String h = readLine(in); !h.isEmpty(); h = readLine(in)) {
+            if (++headers > 100) throw new IOException("too many headers");
             int colon = h.indexOf(':');
-            if (colon > 0 && h.substring(0, colon).trim().equalsIgnoreCase("Content-Length")) {
+            if (colon <= 0) continue;
+            String key = h.substring(0, colon).trim(), value = h.substring(colon + 1).trim();
+            if (key.equalsIgnoreCase("Content-Length")) {
                 try {
-                    length = Long.parseLong(h.substring(colon + 1).trim());
+                    length = Long.parseLong(value);
                 } catch (NumberFormatException e) {
                     length = -1;
                 }
+            } else if (key.equalsIgnoreCase("Host")) {
+                host = value;
+            } else if (key.equalsIgnoreCase("Origin")) {
+                origin = value;
             }
         }
         if (request.length < 2) {
             reply(out, "400 Bad Request", "text/plain", "Bad request");
+        } else if (request[0].equals("POST") && !fromOurPage(host, origin)) {
+            reply(out, "403 Forbidden", "text/plain", "Send songs from the Sync page");
         } else if (request[0].equals("GET") && request[1].equals("/")) {
             reply(out, "200 OK", "text/html; charset=utf-8", PAGE);
         } else if (request[0].equals("POST") && request[1].startsWith("/upload?name=")) {
@@ -189,6 +200,16 @@ public class SyncActivity extends WaveActivity {
             part.delete();
             throw new IOException("rename failed");
         }
+    }
+
+    /**
+     * Stop other websites open on the computer from sending files: the browser marks their uploads with their
+     * own Origin. Checking Host also stops tricks that point a website's name at the player's address.
+     */
+    private boolean fromOurPage(String host, String origin) {
+        String addr = address();
+        boolean hostOk = host != null && (host.equals(addr) || host.startsWith("127.0.0.1:") || host.startsWith("localhost:"));
+        return hostOk && (origin == null || origin.equals("http://" + host));
     }
 
     /** The name comes from another computer: keep only a plain song file name, never a path. */

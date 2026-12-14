@@ -13,7 +13,7 @@ An Apple Watch-style home screen for the **Innioasis Y1** music player, made to 
 - **Make your own face** with a small settings file and an optional picture, no coding needed: see [FACES.md](FACES.md)
 - Opens by itself, locked, when the player starts (the Y1's own launcher stays underneath as a fallback)
 
-- **Sync**: open it on the player, then open the address it shows in a browser on any computer on the same Wi-Fi and drop songs in. They're saved to the Music folder. It only accepts songs, and only while the Sync screen is open.
+- **Sync**: open it on the player, then open the address it shows in a browser on any computer on the same Wi-Fi and drop songs in. They're saved to the Music folder. It only accepts songs, and only while the Sync screen is open. Other websites open on your computer can't send to it.
 
 - **Chess** against 8 bots, from "Just learning" to full strength. Turn the wheel to pick a piece, press middle, turn to pick a square, press middle. Pieces slide into place. Hold middle to resign. After the game, **Game review** rates every move from Brilliant to Blunder, shows your accuracy, and draws the better move on the board. Unfinished games are saved.
 
