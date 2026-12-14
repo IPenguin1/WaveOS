@@ -15,7 +15,11 @@ An Apple Watch-style home screen for the **Innioasis Y1** music player, made to 
 
 - **Sync**: open it on the player, then open the address it shows in a browser on any computer on the same Wi-Fi and drop songs in. They're saved to the Music folder. It only accepts songs, and only while the Sync screen is open.
 
-Coming next: Photos, Chess, and Clock (stopwatch and timer).
+- **Chess** against 8 bots, from "Just learning" to full strength. Turn the wheel to pick a piece, press middle, turn to pick a square, press middle. Pieces slide into place. Hold middle to resign. After the game, **Game review** rates every move from Brilliant to Blunder, shows your accuracy, and draws the better move on the board. Unfinished games are saved.
+
+![Chess game review on a Y1](docs/chess-review.png)
+
+Coming next: Photos, and Clock (stopwatch and timer).
 
 ## Controls
 
@@ -42,6 +46,8 @@ adb install -r waveos/waveos.apk
 adb shell am start -n com.waveos.home/.MainActivity
 ```
 
+To check the chess logic on a computer (no player needed): `bash waveos/test/chess-check.sh`
+
 `waveos-test/` is a small key tester: it shows what each Y1 button sends and whether Wi-Fi works.
 
 ## Y1 notes for developers
@@ -49,5 +55,12 @@ adb shell am start -n com.waveos.home/.MainActivity
 Measured on a real Y1 (Android 4.2.2, MT6572, 480x360):
 
 - Wheel right = `KEYCODE_MEDIA_PAUSE`, wheel left = `KEYCODE_MEDIA_PLAY`, middle = `KEYCODE_ENTER`, top = `KEYCODE_BACK`, left/right = `MEDIA_PREVIOUS`/`MEDIA_NEXT`, bottom = `MEDIA_PLAY_PAUSE`.
+- Solar's Xposed module (`SolarContextBridgeY1`) treats any middle press over 280 ms as a long press: it sends `KEYCODE_MENU` to the app and swallows the release. WaveOS treats that MENU as a tap unless hold repeats follow.
 - Every middle-button UP is flagged cancelled, so ignore that flag. A hold starts sending repeat DOWNs at about 0.5 s; taps last up to about 0.3 s.
 - Apps need `WRITE_EXTERNAL_STORAGE` to read music: storage is owned by `media_rw`. There is no media database, so WaveOS scans the folders itself.
+
+## License
+
+WaveOS is free software under the [GNU GPL v3](LICENSE).
+
+Chess uses the **CuckooChess** engine by Peter Österlund (GPL v3), from [DroidFish](https://github.com/peterosterlund2/droidfish) at commit `06948d5`. Its files are in `waveos/src/chess/`. WaveOS changed two of them (`Book.java`, `Evaluate.java`) to run on Android 4.2 and added `WaveBot.java`.

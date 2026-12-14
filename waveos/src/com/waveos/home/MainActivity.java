@@ -15,7 +15,7 @@ import android.view.View;
 
 /** WaveOS home screen: Apple Watch-style honeycomb of round icons, the wheel works like a Digital Crown. */
 public class MainActivity extends WaveActivity {
-    static final String[] NAMES = {"Music", "Favorites", "Photos", "Snake", "Clock", "Sync"};
+    static final String[] NAMES = {"Music", "Favorites", "Photos", "Chess", "Clock", "Sync"};
     static final int[] COLORS = {0xFFFA2D48, 0xFFFF9500, 0xFF0FB5AE, 0xFF34C759, 0xFF3A3A3C, 0xFF0A84FF};
 
     private int selected;
@@ -39,10 +39,12 @@ public class MainActivity extends WaveActivity {
     void onSelect() {
         if (selected <= 1) {
             startActivity(new Intent(this, SongsActivity.class).putExtra(SongsActivity.FAVORITES, selected == 1));
+        } else if (selected == 3) {
+            startActivity(new Intent(this, ChessActivity.class));
         } else if (selected == 5) {
             startActivity(new Intent(this, SyncActivity.class));
         } else {
-            say(NAMES[selected] + " is coming soon"); // shortcut: Photos, Snake, Clock not built yet
+            say(NAMES[selected] + " is coming soon"); // shortcut: Photos, Clock not built yet
         }
     }
 

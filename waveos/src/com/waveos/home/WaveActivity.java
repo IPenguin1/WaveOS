@@ -24,6 +24,15 @@ abstract class WaveActivity extends Activity {
             view.invalidate();
         }
     };
+    /** A middle press Solar called "long" whose release it ate, and no hold repeat came: it was a slow tap. */
+    private final Runnable slowTap = new Runnable() {
+        public void run() {
+            if (enterDown && !held) {
+                enterDown = false;
+                onSelect();
+            }
+        }
+    };
     private final Runnable redraw = new Runnable() {
         public void run() {
             view.invalidate();
@@ -59,13 +68,16 @@ abstract class WaveActivity extends Activity {
     protected void onPause() {
         if (Player.listener == redraw) Player.listener = null;
         handler.removeCallbacks(tick);
+        handler.removeCallbacks(slowTap);
         enterDown = false;
         super.onPause();
     }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
-        boolean down = e.getAction() == KeyEvent.ACTION_DOWN, first = down && e.getRepeatCount() == 0;        switch (e.getKeyCode()) {
+        boolean down = e.getAction() == KeyEvent.ACTION_DOWN, first = down && e.getRepeatCount() == 0;
+
+        switch (e.getKeyCode()) {
             case KeyEvent.KEYCODE_MEDIA_PAUSE: // wheel turned right
             case KeyEvent.KEYCODE_DPAD_RIGHT:
             case KeyEvent.KEYCODE_DPAD_DOWN:
@@ -81,6 +93,7 @@ abstract class WaveActivity extends Activity {
                 // Measured on the Y1: taps last up to ~0.3 s with no repeats; a hold starts
                 // repeating at ~0.5 s. So the first repeat is the hold. Every UP is flagged
                 // cancelled on this device, so that flag means nothing here.
+                handler.removeCallbacks(slowTap);
                 if (first) {
                     enterDown = true;
                     held = false;
@@ -94,6 +107,11 @@ abstract class WaveActivity extends Activity {
                     if (enterDown && !held) onSelect();
                     enterDown = false;
                 }
+                return true;
+            case KeyEvent.KEYCODE_MENU:
+                // Solar (SolarContextBridgeY1) calls any middle press over 280 ms "long": it sends MENU
+                // and eats the release. Hold repeats start ~500 ms in, so if none arrive by then it was a tap.
+                if (first && enterDown && !held) handler.postDelayed(slowTap, 400);
                 return true;
             case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: // bottom
             case KeyEvent.KEYCODE_HEADSETHOOK:
